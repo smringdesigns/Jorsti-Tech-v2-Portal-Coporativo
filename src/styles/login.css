@@ -1,0 +1,273 @@
+/* ================================================= */
+/*                 ESTILOS PRINCIPALES               */
+/* ================================================= */
+
+/* Animación del borde giratorio */
+@keyframes rotating {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Contenedor principal */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 20vh;
+  border-radius: 20px;
+  padding: 2rem;
+  background: linear-gradient(
+    160deg,
+    var(--color-medium) 0%,
+    var(--color-primary) 100%
+  );
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Caja principal con borde animado */
+.login-form {
+  position: relative;
+  width: 100%;
+  max-width: 420px; /* Levemente mayor para respiración interior */
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0px 8px 30px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s ease-in-out;
+}
+
+/* Borde giratorio */
+.login-form::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 15px 50px #000);
+  border-radius: 20px;
+  animation: rotating 5s linear infinite;
+  background: conic-gradient(
+    from 180deg,
+    var(--color-secondary),
+    #ff007f,
+    #f4fa02,
+    var(--color-secondary)
+  );
+  z-index: 0;
+}
+
+/* Fondo interior oscuro */
+.login-form::after {
+  content: "";
+  position: absolute;
+  inset: 6px;  /* margen interno para marco */
+  background: var(--color-darker);
+  border-radius: 15px;
+  z-index: 0;
+}
+
+/* Contenedor del contenido */
+.login-form-content {
+  position: relative;
+  z-index: 2; /* por encima de ::after */
+  padding: 2.5rem 2rem;
+  color: var(--color-white);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Encabezado — siempre visible */
+.login-form-header h2 {
+  margin-bottom: 1rem;
+  font-size: 1.9rem;
+  color: var(--color-secondary);
+  transition: color 0.3s ease;
+}
+
+/* Cambia tono al pasar mouse */
+.login-form:hover .login-form-header h2 {
+  color: var(--color-accent);
+}
+
+/* Sección de inputs — inicialmente oculta */
+.login-form-fields {
+  width: 100%;
+  max-width: 100%;
+  display: none;
+  flex-direction: column;
+  gap: 1rem;
+  animation: fadeIn 0.5s ease forwards;
+}
+
+/* Se muestra al hacer hover */
+.login-form:hover .login-form-fields {
+  display: flex;
+  margin-top: 1rem;
+}
+
+/* Animación suave al aparecer */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Inputs */
+.login-form input {
+  width: 100%;
+  box-sizing: border-box; /* Evita que el padding expanda el contenedor */
+  padding: 0.9rem;
+  border: 1px solid var(--color-light-muted);
+  border-radius: 8px;
+  outline: none;
+  font-size: 1rem;
+  background: var(--color-medium);
+  color: var(--color-white);
+  transition: border 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Mantiene dentro del recuadro */
+.login-form-content input {
+  max-width: 100%;
+}
+
+.login-form input:focus {
+  border-color: var(--color-secondary);
+  background: var(--color-dark);
+  box-shadow: 0 0 8px var(--color-secondary);
+}
+
+/* Botón */
+.login-button {
+  width: 100%;
+  padding: 0.9rem;
+  margin-top: 0.4rem;
+  background: var(--color-secondary);
+  color: var(--color-darker);
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.login-button:hover {
+  background: var(--color-accent);
+  color: var(--color-white);
+  transform: scale(1.03);
+}
+
+/* Mensaje de error */
+.login-error {
+  color: var(--color-danger);
+  font-size: 0.9rem;
+  text-align: center;
+  margin: 0;
+}
+
+/* Mensaje de éxito */
+.login-success-message {
+  background: var(--color-darker);
+  padding: 3rem 2rem;
+  border-radius: 15px;
+  box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.25);
+  text-align: center;
+  color: var(--color-white);
+  width: 100%;
+  max-width: 400px;
+}
+
+.login-success-message h2 {
+  color: var(--color-secondary);
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.login-success-message p {
+  color: var(--color-light-muted);
+}
+
+/* Movimiento suave al pasar el mouse */
+.login-form:hover {
+  transform: translateY(-8px);
+}
+
+/* Garantiza que todo se mantenga dentro del borde */
+.login-form * {
+  box-sizing: border-box;
+}
+
+/* ================================================= */
+/*            División de pantalla en dos lados      */
+/* ================================================= */
+
+.login-split-container {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+}
+
+/* Lado izquierdo: imagen */
+.login-image-side {
+  flex: 1;
+  background-color: #000; /* Backup si falla carga */
+}
+
+.login-image-side img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Lado derecho: formulario */
+.login-form-side {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+/* ================================================= */
+/*                     RESPONSIVE                    */
+/* ================================================= */
+
+@media (max-width: 768px) {
+  /* Hacemos que el contenedor principal apile los elementos verticalmente */
+  .login-split-container {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  /* Mostramos la imagen con una altura fija en la parte superior */
+  .login-image-side {
+    display: block;
+    flex: none;
+    height: 250px;
+  }
+  
+  /* Agregamos espacio al contenedor del formulario */
+  .login-form-side {
+    padding: 2rem 1rem;
+  }
+
+  /* --- INICIO DE LA NUEVA MODIFICACIÓN --- */
+
+  /* Hacemos que los campos del formulario sean visibles por defecto en móviles */
+  .login-form-fields {
+    display: flex;
+    margin-top: 1rem;
+  }
+
+  /* Desactivamos la animación de hover en el contenedor del formulario para móviles */
+  .login-form:hover {
+    transform: none;
+  }
+  
+  /* --- FIN DE LA NUEVA MODIFICACIÓN --- */
+}

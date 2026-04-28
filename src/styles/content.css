@@ -1,0 +1,119 @@
+/* ============================= */
+/*        LANDING PAGE           */
+/* ============================= */
+
+.landing-wrapper {
+  font-family: 'Inter', sans-serif;
+  color: var(--color-white);
+}
+
+/* ----------------------------- */
+/*  SECCIÓN PRINCIPAL (HERO)     */
+/* ----------------------------- */
+
+.landing-section {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 60px;
+  padding: 100px 20px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  max-width: 1200px;
+  margin: 60px auto;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Contenido textual */
+.landing-content {
+  flex: 1 1 450px;
+  max-width: 600px;
+  text-align: left;
+}
+
+.landing-title {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.landing-subtitle {
+  font-size: 1.2rem;
+  color: var(--color-light-muted);
+  margin-bottom: 40px;
+  line-height: 1.6;
+}
+
+/* Botón principal */
+.landing-button {
+  display: inline-block;
+  margin-top: 10px;
+  box-shadow: 0 4px 10px rgba(0, 255, 255, 0.3);
+}
+
+/* Imagen ilustrativa */
+.landing-image-container {
+  flex: 1 1 400px;
+  text-align: center;
+}
+
+.landing-image {
+  width: 100%;
+  max-width: 380px;
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Animación de flotación */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+/* --------------------------------------------- */
+/*   CORRECCIÓN DE SUBRAYADO EN BOTONES (LINKS)  */
+/* --------------------------------------------- */
+
+a.landing-button,
+a.section-button,
+a.btn-primary,
+a.btn-accent {
+  text-decoration: none !important; /* Quita cualquier línea */
+  border: none;
+  outline: none;
+}
+
+/* Estilo de foco accesible y estilizado */
+a.landing-button:focus,
+a.section-button:focus,
+a.btn-primary:focus,
+a.btn-accent:focus {
+  outline: none;
+  text-decoration: none !important;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+/* Responsividad */
+@media (max-width: 900px) {
+  .landing-section {
+    flex-direction: column-reverse;
+    text-align: center;
+    padding: 60px 20px;
+  }
+
+  .landing-content {
+    text-align: center;
+  }
+
+  .landing-title {
+    font-size: 2.2rem;
+  }
+
+  .landing-image {
+    max-width: 300px;
+  }
+}

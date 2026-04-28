@@ -1,0 +1,196 @@
+:root {
+  /* ================================================= */
+  /*                     COLORES BASE                  */
+  /* ================================================= */
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-dark: #13161c;        /* Negro grisáceo */
+  --color-darker: #1e2229;      /* Gris carbón */
+  --color-medium: #2d323a;      /* Gris grafito */
+  --color-muted: #555c68;       /* Gris medio */
+  --color-light-muted: #87909d; /* Gris azulado */
+  --color-light: #c4c8ce;       /* Gris claro */
+  --color-background: #f9f9f9;
+
+  /* ================================================= */
+  /*                PALETA DE MARCA TECH               */
+  /* ================================================= */
+  --color-primary: #101926;     /* Azul principal */
+  --color-secondary: #009AE0;   /* Azul corporativo */
+  --color-accent: #00ffff;      /* Cian brillante */
+  --color-cyan: #2bdefd;        /* Cian claro */
+  --color-blue-dark: #217BFE;   /* Azul brillante */
+
+  /* ================================================= */
+  /*                 COLORES DE ALERTA                 */
+  /* ================================================= */
+  --color-danger: #e53256;         /* Rojo intenso */
+  --color-danger-dark: #8f283d;    /* Rojo vino */
+  --color-warning: #e26a63;        /* Rojo coral */
+  --color-critical: #cc2949;       /* Rojo crítico */
+  --color-critical-dark: #b22440;  /* Rojo oscuro */
+}
+
+/* ================================================= */
+/*                  ESTILOS GLOBALES                */
+/* ================================================= */
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--color-white);
+  background:
+    radial-gradient(circle at top left, rgba(0,255,255,0.05), transparent 60%),
+    radial-gradient(circle at bottom right, rgba(255,0,255,0.05), transparent 60%),
+    var(--color-darker);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: cover;
+
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+    'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+
+/* ================================================= */
+/*                 CONTENEDORES BASE                 */
+/* ================================================= */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.text-center {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px 10px;
+  text-align: center;
+}
+
+/* ================================================= */
+/*                    TIPOGRAFÍA                     */
+/* ================================================= */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  color: var(--color-white);
+  line-height: 1.3;
+  margin-top: 0;
+}
+
+.text-center h1 {
+  font-size: 2.5rem;
+  margin-bottom: 16px;
+}
+
+.text-center p {
+  font-size: 1.1rem;
+  color: var(--color-white);
+}
+
+/* ================================================= */
+/*                   BOTONES BASE                    */
+/* ================================================= */
+button,
+.btn-primary,
+.btn-accent,
+.btn-danger,
+.btn-warning {
+  font: inherit;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  padding: 0.8rem 1.5rem;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Botón primario */
+.btn-primary {
+  background: var(--color-secondary);
+  color: var(--color-white);
+}
+.btn-primary:hover {
+  background: var(--color-blue-dark);
+  transform: scale(1.05);
+}
+
+/* Botón acento */
+.btn-accent {
+  background: var(--color-accent);
+  color: var(--color-dark);
+}
+.btn-accent:hover {
+  background: var(--color-cyan);
+  transform: scale(1.05);
+}
+
+/* Botón peligro */
+.btn-danger {
+  background: var(--color-danger);
+  color: var(--color-white);
+}
+.btn-danger:hover {
+  background: var(--color-danger-dark);
+  transform: scale(1.05);
+}
+
+/* Botón advertencia */
+.btn-warning {
+  background: var(--color-warning);
+  color: var(--color-white);
+}
+.btn-warning:hover {
+  background: var(--color-critical-dark);
+  transform: scale(1.05);
+}
+
+/* ================================================= */
+/*                 INPUTS REUTILIZABLES              */
+/* ================================================= */
+input,
+textarea,
+select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.8rem;
+  border-radius: 6px;
+  border: 1px solid var(--color-light-muted);
+  background: var(--color-medium);
+  color: var(--color-white);
+  font-size: 1rem;
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--color-accent);
+  outline: none;
+  box-shadow: 0 0 10px rgba(0,255,255,0.3);
+}
+
+/* ================================================= */
+/*                  UTILIDADES EXTRA                 */
+/* ================================================= */
+
+/* Sombra global suave para contenedores o tarjetas */
+.shadow {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* Texto acentuado */
+.text-accent {
+  color: var(--color-accent);
+}
+
+/* Alineaciones */
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+/* Suaviza transiciones globales */
+* {
+  transition: color 0.2s ease, background-color 0.2s ease;
+}

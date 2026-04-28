@@ -1,0 +1,251 @@
+/* ========================================
+   CONTENEDOR GENERAL
+   ======================================== */
+.documento-container {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 2rem;
+  margin: 2rem auto;
+  max-width: 1000px;
+  min-height: 85vh;
+  color: #fff;
+  font-family: "Inter", sans-serif;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* ========================================
+   BARRA DE NAVEGACIÓN SUPERIOR
+   ======================================== */
+.documento-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  margin-bottom: 2rem;
+  border-radius: 10px;
+  color: #fff;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  box-shadow: 0 4px 10px rgba(102, 126, 234, 0.3);
+}
+
+.btn {
+  padding: 0.7rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.btn-back {
+  background: #fff;
+  color: #667eea;
+}
+.btn-back:hover { transform: translateX(-5px); }
+
+.btn-logout {
+  background: #f5576c;
+  color: #fff;
+}
+.btn-logout:hover { background: #d63447; }
+
+/* ========================================
+   CABECERA DE EMPRESA
+   ======================================== */
+.empresa-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+.empresa-logo {
+  width: 80px;
+  height: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.empresa-header div {
+  text-align: right;
+  line-height: 1.4;
+}
+.empresa-header h2 { margin: 0; font-size: 1.3rem; }
+
+/* ========================================
+   ENCABEZADO DEL DOCUMENTO
+   ======================================== */
+.documento-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+.documento-header h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  text-transform: uppercase;
+}
+
+.factura-header { border-left: 4px solid #38b000; }
+.cotizacion-header { border-left: 4px solid #00b4d8; }
+.cuenta-cobro-header { border-left: 4px solid #ff6b6b; }
+
+/* ========================================
+   TABLAS
+   ======================================== */
+.documento-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+}
+.documento-table th, 
+.documento-table td {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.8rem;
+  text-align: center;
+}
+.documento-table th {
+  background: rgba(255, 255, 255, 0.05);
+  font-weight: 600;
+}
+.documento-total {
+  font-weight: bold;
+}
+
+/* ========================================
+   FORMULARIO DE ÍTEMS
+   ======================================== */
+.documento-form {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+.documento-form input {
+  flex: 1;
+  padding: 0.8rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: #fff;
+  transition: 0.3s;
+}
+.documento-form input:focus {
+  border-color: #667eea;
+}
+
+.btn-add {
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  color: #fff;
+}
+.btn-add:hover { filter: brightness(1.1); }
+
+.btn-print {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+}
+.btn-print:hover { opacity: 0.9; }
+
+.btn-delete {
+  background: #f5576c;
+  color: #fff;
+}
+.btn-delete:hover { background: #d63447; }
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (max-width: 768px) {
+  .documento-navbar { flex-direction: column; gap: 0.8rem; }
+  .empresa-header { flex-direction: column; text-align: center; }
+  .empresa-header div { text-align: center; }
+  .documento-header { flex-direction: column; text-align: center; gap: 0.5rem; }
+  .documento-form { flex-direction: column; }
+  .btn-back, .btn-logout { width: 100%; }
+}
+
+/* ========================================
+   IMPRESIÓN (OPTIMIZADA Y LIMPIA)
+   ======================================== */
+@media print {
+  /* Ocultar controles */
+  .no-print,
+  .documento-navbar,
+  .btn,
+  .btn-add,
+  .btn-delete,
+  .btn-print { display: none !important; }
+
+  body, .documento-container {
+    background: #fff !important;
+    color: #000 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Alinear logo y datos horizontalmente */
+  .empresa-header {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    background: none !important;
+    padding: 0 0 10px 0 !important;
+    margin-bottom: 10px !important;
+  }
+  .empresa-logo {
+    width: 90px !important;
+    margin-right: 20px !important;
+  }
+  .empresa-header div {
+    flex: 1 !important;
+    text-align: right !important;
+  }
+  .empresa-header h2,
+  .empresa-header p {
+    margin: 2px 0 !important;
+    color: #000 !important;
+  }
+
+  /* Encabezado del documento */
+  .documento-header {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    background: none !important;
+    padding: 0 !important;
+    margin: 15px 0 !important;
+  }
+  .documento-header h1 {
+    font-size: 20px !important;
+    margin: 0 !important;
+  }
+
+  /* Tabla en negro y blanco */
+  .documento-table th,
+  .documento-table td {
+    background: none !important;
+    border: 1px solid #000 !important;
+    color: #000 !important;
+    padding: 6px 8px;
+  }
+
+  table, tr, td, th { page-break-inside: avoid !important; }
+
+  @page {
+    size: A4;
+    margin: 20mm;
+  }
+}

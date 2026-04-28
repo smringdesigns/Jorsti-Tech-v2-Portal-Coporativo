@@ -1,0 +1,73 @@
+/* Aqui adaptamos los CTA a cada Pagina*/
+export const ctaPresets = {
+  general: {
+    title: "Conecta con",
+    highlight: "JORSTI TECH",
+    description: "Soluciones digitales, asesorías educativas y servicios cercanos para tu crecimiento.",
+    buttonText: "¡Trabajemos juntos!",
+    buttonLink: "/contact",
+  },
+  empresa: {
+    title: "Transforma tu empresa con",
+    highlight: "JORSTI TECH",
+    description: "Impulsa tu productividad y acelera tu crecimiento con nuestras soluciones tecnológicas hechas a la medida.",
+    buttonText: "Solicita una asesoría",
+    buttonLink: "/contact",
+  },
+  educativo: {
+    title: "Aprende y crece junto a",
+    highlight: "JORSTI TECH",
+    description: "Capacitamos equipos y formamos líderes en tecnología, marketing digital y transformación digital.",
+    buttonText: "Explora nuestros cursos",
+    buttonLink: "/services",
+  },
+  social: {
+    title: "Unamos fuerzas con",
+    highlight: "JORSTI TECH",
+    description: "Construimos tecnología con propósito social. Colabora con nosotros para generar impacto positivo en tu comunidad.",
+    buttonText: "Participa con nosotros",
+    buttonLink: "/contact",
+  },
+  innovacion: {
+    title: "Lleva tus ideas más allá con",
+    highlight: "JORSTI TECH",
+    description: "Desde el concepto hasta la implementación, te ayudamos a convertir tu visión tecnológica en realidad.",
+    buttonText: "Empecemos tu proyecto",
+    buttonLink: "/contact",
+  },
+  blog: {
+    title: "Inspírate con las ideas de",
+    highlight: "JORSTI TECH",
+    description: "Descubre artículos, tendencias y estrategias sobre tecnología, innovación y formación digital.",
+    buttonText: "Visita nuestro blog",
+    buttonLink: "/blog",
+  },
+  app: {
+    title: "Lleva la tecnología en tu mano con",
+    highlight: "JORSTI TECH",
+    description: "Desarrollamos apps intuitivas, rápidas y seguras que conectan a las personas con tu negocio.",
+    buttonText: "Ver demos",
+    buttonLink: "/projects",
+  },
+  soporte: {
+    title: "¿Necesitas soporte técnico?",
+    highlight: "Estamos aquí para ayudarte",
+    description: "Nuestro equipo brinda asistencia personalizada para mantener tus sistemas funcionando al máximo.",
+    buttonText: "Contactar soporte",
+    buttonLink: "/support",
+  },
+  inspiracional: {
+    title: "Haz realidad tu visión con",
+    highlight: "JORSTI TECH",
+    description: "Cada idea es el comienzo de algo grandioso. Nosotros te acompañamos a dar el siguiente paso.",
+    buttonText: "Hablemos de tu idea",
+    buttonLink: "/contact",
+  },
+  mantenimiento: {
+    title: "Mantén tu tecnología al día con",
+    highlight: "JORSTI TECH",
+    description: "Ofrecemos mantenimiento preventivo, actualizaciones y monitoreo constante para tu tranquilidad.",
+    buttonText: "Agenda una revisión",
+    buttonLink: "/services",
+  },
+};

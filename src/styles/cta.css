@@ -1,0 +1,166 @@
+/* ================================================= */
+/*           SECCIÓN CALL TO ACTION (CTA)            */
+/* ================================================= */
+
+.cta-section {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+/* Contenedor principal con borde giratorio */
+.cta-container {
+  position: relative;
+  background: linear-gradient(160deg, var(--color-primary), var(--color-secondary));
+  color: var(--color-white);
+  padding: 3rem 2rem;
+  border-radius: 14px;
+  margin: 3rem auto;
+  max-width: 900px;
+  text-align: center;
+  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow: hidden;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+  isolation: isolate;
+}
+
+/* Borde animado giratorio */
+.cta-container::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from 180deg,
+    var(--color-secondary),
+    var(--color-accent),
+    var(--color-primary),
+    var(--color-secondary)
+  );
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  animation: rotating-cta 6s linear infinite;
+}
+
+/* Fondo interno (gradiente sutil) */
+.cta-container::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: inherit;
+  background: linear-gradient(160deg, var(--color-primary), var(--color-secondary));
+  z-index: 0;
+}
+
+.cta-container > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Hover: activa borde giratorio y brillo */
+.cta-container:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0, 154, 224, 0.4);
+}
+
+.cta-container:hover::before {
+  opacity: 1;
+}
+
+/* ================================================= */
+/*                     TEXTOS                        */
+/* ================================================= */
+
+.cta-container h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  margin-bottom: 1rem;
+}
+
+.cta-container h2 .highlight {
+  color: var(--color-white);
+}
+
+.cta-container p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--color-light-muted);
+  max-width: 700px;
+  margin: 0 auto 2rem;
+}
+
+/* ================================================= */
+/*                   BOTÓN CTA                       */
+/* ================================================= */
+
+.section-button,
+.btn-primary {
+  display: inline-block;
+  background: var(--color-secondary);
+  color: var(--color-white);
+  padding: 0.55rem 1.8rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  text-decoration: none;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover: botón con brillo */
+.section-button:hover,
+.btn-primary:hover {
+  background: var(--color-accent);
+  color: var(--color-dark);
+  transform: scale(1.05);
+  box-shadow: 0 0 14px rgba(0, 255, 255, 0.6);
+}
+
+.section-button:focus,
+.btn-primary:focus {
+  outline: none;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+.section-button:active,
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+/* ================================================= */
+/*               ANIMACIÓN DEL BORDE                 */
+/* ================================================= */
+
+@keyframes rotating-cta {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ================================================= */
+/*                  RESPONSIVIDAD                    */
+/* ================================================= */
+
+@media (max-width: 768px) {
+  .cta-container {
+    padding: 2rem 1.5rem;
+  }
+
+  .cta-container h2 {
+    font-size: 1.8rem;
+  }
+
+  .cta-container p {
+    font-size: 1rem;
+  }
+
+  .section-button,
+  .btn-primary {
+    padding: 0.5rem 1.6rem;
+    font-size: 0.9rem;
+  }
+}

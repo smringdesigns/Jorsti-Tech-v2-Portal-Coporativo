@@ -1,0 +1,389 @@
+/* ================================================= */
+/*                 SECCIÓN: VALORES                  */
+/* ================================================= */
+
+/* Contenedor principal */
+.about-values {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 22px;
+  margin: 60px 0;
+  padding: 0 10px;
+}
+
+/* Caja de valor individual */
+.value-box {
+  flex: 1 1 260px;
+  background-color: var(--color-medium);
+  padding: 24px 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  color: var(--color-white);
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Borde animado sutil */
+.value-box::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from 210deg,
+    var(--color-secondary),
+    var(--color-accent),
+    var(--color-secondary)
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: -1;
+  animation: rotating-values 8s linear infinite;
+}
+
+/* Fondo interno */
+.value-box::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: inherit;
+  background: var(--color-medium);
+  z-index: -1;
+}
+
+/* Hover: realce */
+.value-box:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0, 154, 224, 0.4);
+}
+
+.value-box:hover::before {
+  opacity: 1;
+}
+
+/* Tipografía */
+.value-box h3 {
+  margin-bottom: 12px;
+  color: var(--color-accent);
+  font-size: 1.3rem;
+  font-weight: 700;
+  transition: color 0.3s ease;
+}
+
+.value-box:hover h3 {
+  color: var(--color-white);
+}
+
+.value-box p {
+  font-size: 1rem;
+  color: var(--color-light-muted);
+  line-height: 1.6;
+  margin: 0;
+  text-align: justify;
+  transition: color 0.3s ease;
+}
+
+.value-box:hover p {
+  color: var(--color-white);
+}
+
+/* Botón (reutiliza estilo global de CTA) */
+.section-button {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 0.55rem 1.8rem; /* 🔹 más delgado para armonizar */
+  background: var(--color-secondary);
+  color: var(--color-white);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+  text-decoration: none;
+  box-shadow: none;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.section-button:hover {
+  background: var(--color-accent);
+  color: var(--color-dark);
+  transform: scale(1.03);
+}
+
+.section-button:focus {
+  outline: none;
+  text-decoration: none;
+  box-shadow: 0 0 8px rgba(0, 255, 255, 0.4);
+}
+
+/* Animación sutil del borde */
+@keyframes rotating-values {
+  to { transform: rotate(360deg); }
+}
+
+/* Responsividad */
+@media (max-width: 768px) {
+  .value-box {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+
+  .value-box h3 {
+    text-align: center;
+  }
+
+  .value-box p {
+    text-align: center;
+  }
+
+  .section-button {
+    margin-top: 24px;
+    padding: 0.5rem 1.6rem;
+    font-size: 0.9rem;
+  }
+}
+
+
+/* ================================================= */
+/*               SECCIÓN: PORTAFOLIO                 */
+/* ================================================= */
+
+/* Grid de proyectos */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+  margin: 60px 0;
+  padding: 0 10px;
+}
+
+/* Tarjeta de proyecto individual */
+.card {
+  cursor: pointer;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--color-white);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0, 154, 224, 0.2);
+}
+
+.card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.card h3 {
+  margin: 1rem;
+  font-size: 1.1rem;
+  color: var(--color-dark);
+  font-weight: 700;
+}
+
+.card p {
+  padding: 0 1rem 1rem;
+  color: var(--color-light-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* Modal de detalle */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: var(--color-white);
+  padding: 24px 20px;
+  border-radius: 12px;
+  max-width: 600px;
+  width: 90%;
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+.close-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 1rem;
+  font-size: 2rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--color-dark);
+  transition: color 0.3s ease;
+}
+
+.close-btn:hover {
+  color: var(--color-accent);
+}
+
+.modal-img {
+  width: 100%;
+  max-height: 250px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.modal-content h2 {
+  margin: 1rem 0;
+  color: var(--color-dark);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.modal-content p {
+  color: var(--color-light-muted);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.modal-tech {
+  margin: 1.5rem 0;
+  color: var(--color-medium);
+  font-size: 0.95rem;
+}
+
+/* Botón dentro del modal */
+.btn {
+  display: inline-block;
+  padding: 0.55rem 1.8rem;
+  margin-top: 1rem;
+  background: var(--color-secondary);
+  color: var(--color-white);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 6px;
+  border: none;
+  text-decoration: none;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+  background: var(--color-accent);
+  color: var(--color-dark);
+  transform: scale(1.03);
+}
+
+.btn-primary {
+  background: var(--color-accent);
+  color: var(--color-dark);
+}
+
+.btn-primary:hover {
+  background: var(--color-secondary);
+  color: var(--color-white);
+}
+
+/* Carrusel de proyectos destacados */
+.featured-carousel {
+  margin: 60px auto;
+  max-width: 900px;
+  padding: 0 10px;
+}
+
+.carousel-slide {
+  position: relative;
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.carousel-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  padding: 2rem 1.5rem 1.5rem;
+  color: var(--color-white);
+}
+
+.carousel-content h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.carousel-content p {
+  margin: 0;
+  font-size: 0.95rem;
+  opacity: 0.9;
+  line-height: 1.6;
+}
+
+/* Estilos de controles del carrusel (slick) */
+.slick-dots {
+  bottom: -2.5rem;
+}
+
+.slick-dots li button:before {
+  color: var(--color-light-muted);
+}
+
+.slick-dots li.slick-active button:before {
+  color: var(--color-accent);
+}
+
+/* Responsividad */
+@media (max-width: 768px) {
+  .portfolio-grid {
+    gap: 16px;
+    margin: 40px 0;
+  }
+
+  .card h3 {
+    font-size: 1rem;
+  }
+
+  .card p {
+    font-size: 0.85rem;
+  }
+
+  .modal-content {
+    padding: 20px;
+  }
+
+  .modal-content h2 {
+    font-size: 1.3rem;
+  }
+
+  .featured-carousel {
+    margin: 40px auto;
+  }
+
+  .carousel-slide img {
+    height: 200px;
+  }
+
+  .carousel-content h3 {
+    font-size: 1.1rem;
+  }
+
+  .carousel-content p {
+    font-size: 0.85rem;
+  }
+}

@@ -1,0 +1,128 @@
+/* ================================================= */
+/*                 TARJETAS (CARDS) OPTIMIZADAS      */
+/* ================================================= */
+
+/* Contenedor global de cards */
+.card-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 40px 20px;
+  background: transparent;
+}
+
+/* Estructura base de la tarjeta */
+.card {
+  position: relative;
+  width: 240px;                 /* Compacta */
+  min-height: 180px;
+  border-radius: 12px;
+  background: var(--color-medium);
+  border: 1px solid var(--color-light-muted);
+  color: var(--color-white);
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;   /* Elementos alineados arriba */
+  align-items: center;           /* Centra el contenido horizontal */
+  text-align: center;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.45s ease;
+  cursor: pointer;
+}
+
+/* Pseudo-elemento para borde animado */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 12px;
+  background: conic-gradient(
+    from 180deg,
+    var(--color-secondary),
+    var(--color-accent),
+    var(--color-primary),
+    var(--color-secondary)
+  );
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: 0;
+  animation: rotating 8s linear infinite;
+}
+
+/* Fondo interior oscuro */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 10px;
+  background: var(--color-medium);
+  z-index: 0;
+}
+
+/* Contenido por encima del fondo animado */
+.card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Hover: eleva y activa borde */
+.card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+/* Título */
+.card h3 {
+  margin-bottom: 8px;           /* Menos espacio debajo */
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--color-accent);
+  transition: color 0.3s ease;
+  text-align: center;
+}
+
+/* Hover (invertir color del título) */
+.card:hover h3 {
+  color: var(--color-white);
+}
+
+/* Párrafo */
+.card p {
+  color: var(--color-light-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 0.3rem 0 0.4rem;
+  padding: 0 6px;               /* Ligera separación lateral */
+  text-align: justify;          /* Texto alineado a ambos lados */
+  transition: color 0.3s ease;
+}
+
+.card:hover p {
+  color: var(--color-white);
+}
+
+/* Animación del borde giratorio */
+@keyframes rotating {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Responsividad */
+@media (max-width: 768px) {
+  .card {
+    width: 45%;                 /* Dos por fila en tablets */
+  }
+}
+
+@media (max-width: 500px) {
+  .card {
+    width: 100%;                /* Una por fila en móvil */
+  }
+}

@@ -1,0 +1,168 @@
+/* ================================================= */
+/*               DASHBOARD PRINCIPAL (CARDS)         */
+/* ================================================= */
+
+/* Contenedor principal */
+.dashboard-container {
+  text-align: center;
+  padding: 3rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Grid flexible de tarjetas */
+.dashboard-cards {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 3rem;
+  flex-wrap: wrap;
+}
+
+/* Tarjeta principal del dashboard */
+.dashboard-card {
+  position: relative;
+  background: var(--color-darker);
+  color: var(--color-white);
+  text-decoration: none;
+  padding: 2.2rem 1.8rem;
+  border-radius: 18px;
+  width: 260px;
+  min-height: 220px;
+  transition: all 0.35s ease-in-out;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate; /* Asegura que los pseudo-elementos queden dentro */
+}
+
+/* Borde animado giratorio sutil (compatibilidad con tu estilo general) */
+.dashboard-card::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from 180deg,
+    var(--color-secondary),
+    #ff007f,
+    var(--color-accent),
+    var(--color-secondary)
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: -1;
+  animation: rotating-dashboard 7s linear infinite;
+}
+
+/* Fondo interno oscuro (separación del espejo de borde) */
+.dashboard-card::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: inherit;
+  background: var(--color-darker);
+  z-index: -1;
+}
+
+/* Hover: efecto de elevación y activación del borde */
+.dashboard-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+}
+
+.dashboard-card:hover::before {
+  opacity: 1; /* Muestra el borde animado */
+}
+
+/* Título */
+.dashboard-card h2 {
+  margin-bottom: 0.8rem;
+  font-size: 1.35rem;
+  color: var(--color-accent);
+  transition: color 0.3s ease;
+}
+
+.dashboard-card:hover h2 {
+  color: var(--color-white);
+}
+
+/* Subtexto o descripción */
+.dashboard-card p {
+  font-size: 0.95rem;
+  color: var(--color-light-muted);
+  line-height: 1.5;
+  margin: 0;
+  transition: color 0.3s ease;
+  text-align: center;
+}
+
+/* Hover: mejora el contraste del texto */
+.dashboard-card:hover p {
+  color: var(--color-white);
+}
+
+/* Animación del borde giratorio */
+@keyframes rotating-dashboard {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ========================================= */
+/*               RESPONSIVIDAD               */
+/* ========================================= */
+@media (max-width: 900px) {
+  .dashboard-cards {
+    gap: 1.5rem;
+  }
+
+  .dashboard-card {
+    width: 45%;
+    min-height: 200px;
+    padding: 1.8rem 1.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-card {
+    width: 100%;
+  }
+}
+
+/* Agregar al final de tu dashboard.css */
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.logout-button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.logout-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+.logout-button:active {
+  transform: translateY(0);
+}

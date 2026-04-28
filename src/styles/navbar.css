@@ -1,0 +1,157 @@
+/* ===========================================================
+   NAVBAR PRINCIPAL (Tema gris grafito + acentos neón)
+=========================================================== */
+
+/* Barra de navegación */
+.navbar {
+  background-color: var(--color-medium); /* Fondo gris grafito */
+  padding: 0.6rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap; /* Responsivo */
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+/* ---------- LOGO ---------- */
+.logo-container {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  width: 80px;
+  height: auto;
+  margin-right: 10px;
+  transition: transform 0.3s ease;
+}
+
+.logo:hover {
+  transform: scale(1.05);
+}
+
+/* ---------- LISTA DE NAVEGACIÓN ---------- */
+.nav-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-item {
+  margin: 0 5px;
+}
+
+/* ---------- ENLACES ---------- */
+.nav-link {
+  color: var(--color-white);
+  text-decoration: none;
+  font-size: 1rem;
+  padding: 10px 15px;
+  border-radius: 6px;
+  transition: color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+/* Siempre mantiene blanco (link y visitado) */
+.nav-link:link,
+.nav-link:visited {
+  color: var(--color-white);
+}
+
+/* Hover elegante */
+.nav-link:hover {
+  background-color: var(--color-darker);
+  color: var(--color-accent);
+  box-shadow: 0 0 8px rgba(0, 255, 255, 0.35);
+}
+
+/* Enlace activo (si lo deseas resaltar en router) */
+.nav-link.active {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+/* ---------- BOTONES (Login / Logout) ---------- */
+.nav-button {
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.nav-button.login {
+  background-color: var(--color-secondary);
+  color: var(--color-white);
+}
+.nav-button.login:hover {
+  background-color: var(--color-blue-dark);
+  transform: scale(1.05);
+}
+
+.nav-button.logout {
+  background-color: var(--color-danger);
+  color: var(--color-white);
+}
+.nav-button.logout:hover {
+  background-color: var(--color-danger-dark);
+  transform: scale(1.05);
+}
+
+/* ---------- RESPONSIVO ---------- */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .logo-container {
+    margin-bottom: 1rem;
+    justify-content: center;
+  }
+
+  .nav-list {
+    justify-content: center;
+    gap: 12px;
+  }
+}
+
+/* ---------- EFECTO DE SUBRAYADO ANIMADO ---------- */
+.nav-link {
+  position: relative;
+  overflow: hidden; /* asegura que el subrayado no se desborde */
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s ease;
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Mantiene el subrayado fijo si la ruta está activa */
+.nav-link.active::after {
+  transform: scaleX(1);
+  background: var(--color-accent);
+}
